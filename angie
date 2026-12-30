@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe3ec">
+<title>Happy New Year 2027 💗</title>
+<style>
+:root{--pink-50:#fff6f9;--pink-100:#ffe8ef;--pink-200:#ffd3e1;--pink-300:#ffb6cc;--pink-400:#ff94b4;--pink-500:#f0739a;--text:#7a3e55;--text-soft:#a8667f;--shadow:0 12px 32px rgba(240,115,154,.18)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Leelawadee UI","Thonburi","Sukhumvit Set",Tahoma,sans-serif;color:var(--text);background:linear-gradient(160deg,#ffe3ec,#fff1ea 50%,#ffe6f2);display:flex;justify-content:center;align-items:center;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+.app{position:relative;width:100vw;height:100vh;height:100dvh;max-width:56.25vh;max-width:56.25dvh;overflow:hidden;background:radial-gradient(circle at 15% 10%,rgba(255,182,204,.55),transparent 45%),radial-gradient(circle at 90% 30%,rgba(255,214,165,.45),transparent 40%),radial-gradient(circle at 20% 90%,rgba(224,179,255,.35),transparent 45%),linear-gradient(180deg,#fff6f9,#ffeef3)}
+@media (min-width:700px){.app{height:94vh;height:94dvh;max-width:calc(94vh*9/16);max-width:calc(94dvh*9/16);border-radius:32px;box-shadow:0 30px 80px rgba(240,115,154,.25),0 0 0 8px rgba(255,255,255,.6)}}
+.bg-float{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg-float .drift{position:absolute;bottom:-40px;color:var(--pink-300);animation:drift linear infinite}
+.bg-float .tw{position:absolute;color:#f5c27a;animation:twinkle ease-in-out infinite}
+@keyframes drift{to{transform:translateY(-120vh) rotate(40deg)}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.15)}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:13}
+.heart-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:14}
+.music-btn{position:absolute;z-index:20;top:max(14px,env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(240,115,154,.2);font-size:18px}
+.music-btn.playing{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,115,154,.35)}50%{box-shadow:0 0 0 8px rgba(240,115,154,0)}}
+.toast{position:absolute;left:50%;top:14%;z-index:16;transform:translateX(-50%);background:#fff;padding:10px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px rgba(240,115,154,.25);font-weight:800;color:var(--pink-500);opacity:0;pointer-events:none;font-size:15px}
+.toast.show{animation:toast 1.6s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,12px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-12px)}}
+.screen{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));opacity:0;visibility:hidden;transform:translateY(24px) scale(.98);transition:opacity .5s,transform .5s,visibility .5s;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{opacity:1;visibility:visible;transform:none}
+.inner{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center}
+.card{width:100%;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:28px;box-shadow:var(--shadow);padding:30px 22px;text-align:center}
+.badge{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--pink-100);color:var(--pink-500);font-size:12px;font-weight:800;letter-spacing:2px;border:1px solid var(--pink-200)}
+.icon{font-size:68px;line-height:1.1;margin:18px 0 8px;animation:floaty 3s ease-in-out infinite;display:inline-block}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.title{font-size:clamp(28px,8.5vw,38px);font-weight:800;line-height:1.2;background:linear-gradient(135deg,#f0739a,#ff9fbf 40%,#f5a97a 60%,#f0739a);background-size:250% 100%;animation:shimmer 5s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+@keyframes shimmer{to{background-position:-250% 0}}
+.title .year{display:block;font-size:1.45em;letter-spacing:2px}
+.text{font-size:16px;line-height:1.75;color:var(--text-soft);white-space:pre-line}
+#greet{min-height:3.6em}
+.typing::after{content:"|";margin-left:2px;color:var(--pink-400);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;padding:15px 28px;border-radius:999px;background:linear-gradient(135deg,#ffa3c1,#f0739a);color:#fff;font-size:16px;font-weight:700;box-shadow:0 10px 22px rgba(240,115,154,.35);transition:transform .15s;margin-top:24px}
+.btn:active{transform:scale(.95)}
+.btn.soft{background:#fff;color:var(--pink-500);border:2px solid var(--pink-200);box-shadow:0 6px 16px rgba(240,115,154,.15)}
+.btn.block{width:100%}
+.btn.glow{animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 10px 22px rgba(240,115,154,.35)}50%{box-shadow:0 10px 30px rgba(240,115,154,.6)}}
+.progress{width:100%;height:8px;background:var(--pink-100);border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink-300),var(--pink-500));border-radius:99px;transition:width .5s}
+.q-num{font-size:13px;color:var(--text-soft);font-weight:700}
+.q-text{font-size:20px;font-weight:800;line-height:1.5;margin:18px 0 20px}
+.opts{display:flex;flex-direction:column;gap:12px;width:100%}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:18px;border:2px solid var(--pink-100);background:#fff;color:var(--text);font-size:16px;font-weight:600;text-align:left;transition:transform .15s,border-color .2s,background .2s}
+.opt:active{transform:scale(.97)}
+.opt .k{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pink-100);color:var(--pink-500);font-weight:800;font-size:14px}
+.opt.correct{border-color:#9ad8b0;background:#f0fbf4;animation:btnPop .35s}
+.opt.correct .k{background:#9ad8b0;color:#fff}
+.opt.wrong{border-color:#ff8fa3;background:#fff0f2;animation:shake .4s}
+.fade-in{animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#s-angry .card{background:rgba(255,240,242,.88);border-color:#ffd0d8}
+#s-angry .badge{background:#ffe0e5;color:#e0566f;border-color:#ffc6d0}
+#s-angry .title{background:linear-gradient(135deg,#e0566f,#ff8fa3);-webkit-background-clip:text;background-clip:text;animation:none}
+.angry-icon{display:inline-block;animation:angry .6s ease-in-out infinite;cursor:pointer;user-select:none}
+.angry-icon.calm{animation:floaty 2.4s ease-in-out infinite}
+@keyframes angry{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) scale(1.05)}75%{transform:rotate(6deg) scale(1.05)}}
+.angry-hint{font-size:13px;color:#e0566f;font-weight:700;margin:-2px 0 10px;min-height:18px}
+.btn.wiggle{animation:wiggle 1.8s ease-in-out infinite}
+@keyframes wiggle{0%,65%,100%{transform:rotate(0)}70%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}80%{transform:rotate(-4deg)}85%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-10px)}30%{transform:translateX(10px)}45%{transform:translateX(-8px)}60%{transform:translateX(8px)}75%{transform:translateX(-4px)}90%{transform:translateX(4px)}}
+.lock{display:block;font-size:28px;margin-top:12px}
+.lock.unlock{animation:unlock .7s ease}
+@keyframes unlock{40%{transform:scale(1.5) rotate(-12deg)}70%{transform:scale(.9) rotate(8deg)}}
+.pin-dots{display:flex;justify-content:center;align-items:center;gap:8px;min-height:30px;margin-top:6px}
+.pin-dots .dot{font-size:20px;color:var(--pink-500);animation:pop .2s}
+.pin-hint{font-size:13px;color:var(--pink-300)}
+@keyframes pop{from{transform:scale(0)}}
+.pass-msg{min-height:22px;margin-top:6px;font-size:14px;font-weight:700;color:#e0566f}
+.pass-msg.ok{color:#4fb07a}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:300px;margin:10px auto 0}
+.key{height:60px;border:none;border-radius:20px;background:#fff;color:var(--text);font-size:24px;font-weight:700;box-shadow:0 4px 12px rgba(240,115,154,.15);transition:transform .1s,background .15s}
+.key:active{transform:scale(.92);background:var(--pink-50)}
+.key.fn{font-size:16px;background:var(--pink-100);color:var(--pink-500)}
+.key.ok{font-size:16px;background:linear-gradient(135deg,#ffa3c1,#f0739a);color:#fff}
+.countdown{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#fff6f9,rgba(255,220,232,.97) 70%);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.countdown.show{opacity:1;visibility:visible}
+.cd-label{font-size:14px;font-weight:800;letter-spacing:3px;color:var(--pink-500);margin-bottom:6px;text-align:center}
+.cd-num{font-size:130px;font-weight:900;line-height:1.1;background:linear-gradient(135deg,#f0739a,#ff9fbf,#f5a97a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd-num.tick{animation:cdPop .9s ease forwards}
+.cd-num.final{font-size:96px;animation:cdFinal 1s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes cdPop{0%{transform:scale(2.2);opacity:0}30%{transform:scale(1);opacity:1}75%{opacity:1}100%{transform:scale(.7);opacity:0}}
+@keyframes cdFinal{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+#s-wish .inner{padding-bottom:30px}
+.wish-head{text-align:center;margin-bottom:14px}
+.wish-head .icon{font-size:56px;margin:10px 0 4px}
+.tap-tip{font-size:12.5px;color:var(--text-soft);margin-top:-4px}
+.greet{font-size:16px;line-height:1.8;text-align:center}
+.grid-tip{font-size:13px;color:var(--pink-500);font-weight:700;margin-top:18px;text-align:center}
+.wish-grid{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:10px}
+.flip{perspective:900px;width:100%;cursor:pointer;opacity:0}
+#s-wish.active .flip{animation:fadeIn .6s ease forwards}
+#s-wish.active .flip:nth-child(1){animation-delay:.2s}
+#s-wish.active .flip:nth-child(2){animation-delay:.35s}
+#s-wish.active .flip:nth-child(3){animation-delay:.5s}
+#s-wish.active .flip:nth-child(4){animation-delay:.65s}
+.flip-inner{display:grid;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;gap:14px;align-items:center;border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(240,115,154,.14);border:1px solid #fff;text-align:left}
+.face.front{background:rgba(255,255,255,.92)}
+.face.back{background:linear-gradient(135deg,#ffe3ec,#fff3e6);transform:rotateY(180deg);align-items:flex-start}
+.face .wi{flex:0 0 46px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(135deg,var(--pink-100),#fff1e0)}
+.face h3{font-size:16px;font-weight:800;color:var(--pink-500);margin-bottom:2px}
+.face small{font-size:12.5px;color:var(--text-soft)}
+.face p{font-size:14.5px;line-height:1.7}
+.face .tap-ico{margin-left:auto;font-size:20px;animation:floaty 1.6s ease-in-out infinite}
+.section-gap{height:22px}
+.envelope{position:relative;width:130px;height:86px;margin:6px auto 0;background:linear-gradient(180deg,#ffc2d4,#ffb0c8);border-radius:10px;box-shadow:0 10px 20px rgba(240,115,154,.25);perspective:400px;animation:floaty 2.6s ease-in-out infinite}
+.envelope::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,transparent 49%,#ffa6c0 50%) left/50% 100% no-repeat,linear-gradient(200deg,transparent 49%,#ffa6c0 50%) right/50% 100% no-repeat}
+.envelope .flap{position:absolute;left:0;top:0;width:100%;height:60%;background:#ff9dba;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .6s;z-index:2}
+.envelope .seal{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:3;font-size:22px;transition:opacity .3s}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0}
+.letter{max-height:0;opacity:0;overflow:hidden;width:100%;transition:max-height 1s,opacity .6s,margin .6s}
+.letter.open{max-height:1400px;opacity:1;margin-top:16px}
+.paper{background:repeating-linear-gradient(180deg,transparent 0,transparent 31px,rgba(240,115,154,.12) 32px),#fffdfb;border-radius:22px;padding:24px 20px;box-shadow:0 10px 26px rgba(240,115,154,.18);border:1px solid #ffe1ea;text-align:left;cursor:pointer}
+.paper .to{font-size:18px;font-weight:800;color:var(--pink-500);margin-bottom:10px}
+.paper p{font-size:15.5px;line-height:2.05;white-space:pre-line;min-height:2em}
+.paper .sign{text-align:right;margin-top:12px;font-size:22px;font-weight:800;color:var(--pink-500);opacity:0;transform:scale(.6);transition:.6s cubic-bezier(.3,1.6,.5,1)}
+.paper .sign.show{opacity:1;transform:none}
+.skip-hint{font-size:12px;color:var(--pink-300);text-align:center;margin-top:8px}
+.heart-count{margin-top:10px;font-size:13px;color:var(--text-soft);min-height:18px;text-align:center}
+.fly-heart{position:absolute;transform:translate(-50%,0);animation:flyUp linear forwards;user-select:none}
+@keyframes flyUp{0%{transform:translate(-50%,0) scale(.3);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-1*var(--rise))) scale(1.1) rotate(var(--rot));opacity:0}}
+.fall{position:absolute;top:-60px;animation:fall linear forwards;user-select:none}
+@keyframes fall{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(calc(100vh + 120px)) rotate(var(--rot));opacity:.9}}
+.spark{position:absolute;pointer-events:none;user-select:none;color:var(--pink-400);animation:sparkOut .8s ease-out forwards}
+@keyframes sparkOut{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1);opacity:0}}
+.btn.pop{animation:btnPop .35s}
+@keyframes btnPop{50%{transform:scale(1.12)}}
+.footer{margin-top:22px;font-size:12px;color:var(--pink-300);letter-spacing:1px;text-align:center}
+@media (max-height:700px){.icon{font-size:52px;margin:10px 0 6px}.card{padding:22px 18px}.key{height:52px}.q-text{font-size:18px}.lock{font-size:24px;margin-top:6px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="bg-float" id="bg"></div>
+  <button class="music-btn" id="btnMusic" aria-label="เปิด/ปิดเพลง">🔇</button>
+  <div class="toast" id="toast"></div>
+
+  <!-- 1) หน้าต้อนรับ -->
+  <section class="screen active" id="s-welcome">
+    <div class="inner"><div class="card">
+      <span class="badge">NEW YEAR SURPRISE</span>
+      <div class="icon">🎆</div>
+      <h1 class="title">Happy New Year<span class="year">2027</span></h1>
+      <p class="text" id="greet"></p>
+      <button class="btn glow" id="btnStart">เปิดเซอร์ไพรส์ปีใหม่ ✨</button>
+    </div></div>
+  </section>
+
+  <!-- 2) มินิเกม -->
+  <section class="screen" id="s-quiz">
+    <div class="inner"><div class="card">
+      <span class="badge">MINI GAME</span>
+      <div class="progress"><i id="qBar"></i></div>
+      <div class="q-num" id="qNum"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+    </div></div>
+  </section>
+
+  <!-- 3) หน้าโกรธ -->
+  <section class="screen" id="s-angry">
+    <div class="inner"><div class="card" id="angryCard">
+      <span class="badge">ผิดนะ!</span>
+      <div class="icon" style="animation:none"><span class="angry-icon" id="angryFace">😤💢</span></div>
+      <div class="angry-hint" id="angryHint"></div>
+      <h1 class="title">โกรธแล้วนะ!</h1>
+      <p class="text">ตอบผิดได้ยังไงอะ
+ลองคิดดี ๆ แล้วกลับไปตอบใหม่เลย</p>
+      <button class="btn wiggle" id="btnRetry">กลับไปตอบใหม่</button>
+    </div></div>
+  </section>
+
+  <!-- 4) รหัสผ่าน -->
+  <section class="screen" id="s-pass">
+    <div class="inner"><div class="card" id="passCard">
+      <span class="badge">ด่านสุดท้าย</span>
+      <div class="icon">🎆</div>
+      <h1 class="title">Happy New Year</h1>
+      <p class="text">เก่งมาก! ผ่านคำถามแล้ว
+ใส่รหัสผ่านเพื่อปลดล็อกหน้าคำอวยพร</p>
+      <span class="lock" id="lock">🔒</span>
+      <div class="pin-dots" id="pinDots"></div>
+      <div class="pass-msg" id="passMsg"></div>
+      <div class="keypad" id="keypad">
+        <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+        <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+        <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+        <button class="key fn" data-k="del">ลบ</button><button class="key" data-k="0">0</button><button class="key ok" data-k="ok">ตกลง</button>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 5) คำอวยพร -->
+  <section class="screen" id="s-wish">
+    <div class="inner">
+      <div class="wish-head">
+        <span class="badge">HAPPY NEW YEAR 2027</span>
+        <div class="icon">🎆</div>
+        <h1 class="title">สวัสดีปีใหม่นะ</h1>
+        <div class="tap-tip">แตะตรงที่ว่างเพื่อจุดพลุได้นะ 🎇</div>
+      </div>
+      <div class="card"><p class="greet">ขอบคุณที่อยู่ข้างกันมาตลอดทั้งปีนะ<br>ปีนี้ขอให้เป็นปีที่ใจฟูและยิ้มได้ง่ายขึ้นกว่าเดิม</p></div>
+      <div class="grid-tip">แตะการ์ดเพื่อเปิดคำอวยพรทีละใบ 👇</div>
+      <div class="wish-grid" id="wishGrid"></div>
+      <div class="section-gap"></div>
+      <div class="card">
+        <div class="envelope" id="envelope"><div class="flap"></div><div class="seal">💗</div></div>
+        <button class="btn block" id="btnLetter">เปิดซองจดหมายลับ 💌</button>
+        <div class="letter" id="letter">
+          <div class="paper" id="paper">
+            <div class="to" id="letterTo"></div>
+            <p id="letterBody"></p>
+            <div class="sign" id="letterSign"></div>
+          </div>
+          <div class="skip-hint" id="skipHint">แตะที่จดหมายเพื่ออ่านทั้งหมดทันที</div>
+        </div>
+      </div>
+      <div class="section-gap"></div>
+      <button class="btn" id="btnHeart" style="margin-top:0">ส่งหัวใจ 💗</button>
+      <div class="heart-count" id="heartCount"></div>
+      <button class="btn soft" id="btnReplay">ดูอีกครั้งตั้งแต่ต้น ↺</button>
+      <div class="footer">HAPPY NEW YEAR 2027 ♡</div>
+    </div>
+  </section>
+
+  <div class="countdown" id="countdown"><div class="cd-label" id="cdLabel"></div><div class="cd-num" id="cdNum"></div></div>
+  <canvas id="fx"></canvas>
+  <div class="heart-layer" id="hearts"></div>
+</div>
+
+<script>
+/* =====================================================================
+   ✏️ จุดแก้ไขคำถาม
+   - answer = ลำดับคำตอบที่ถูก (เริ่มนับจาก 0 → ตัวแรก=0, ตัวที่สอง=1, ตัวที่สาม=2)
+   - praise = ข้อความชมตอนตอบถูก
+   ===================================================================== */
+const QUESTIONS = [
+  { q: "เดือนที่เราคบกันคือเดือนอะไร?", choices: ["พฤศจิกายน", "ธันวาคม", "มกราคม"], answer: 1, praise: "ถูกต้อง! จำได้ด้วย 🥹" },
+  { q: "ปีใหม่นี้เค้าอยากเห็นเธอเป็นยังไง?", choices: ["ยิ้มได้บ่อย ๆ และมีความสุข", "เครียดกว่าเดิม", "นอนไม่หลับ"], answer: 0, praise: "ใช่เลย! เก่งที่สุด 💗" }
+];
+
+/* =====================================================================
+   🔐 จุดแก้ไขรหัสผ่าน (ใส่ได้หลายรหัส คั่นด้วย , และต้องอยู่ใน " ")
+   MAX_PIN = จำนวนหลักสูงสุดที่กดได้
+   ===================================================================== */
+const PASSWORDS = ["211269", "21122569"];
+const MAX_PIN = 8;
+const WRONG_PIN_TEXT = "รหัสยังไม่ถูกนะ ลองใหม่อีกที";
+
+/* =====================================================================
+   💬 จุดแก้ไขข้อความ
+   ===================================================================== */
+const GREETING = "มีภารกิจเล็ก ๆ ก่อนเปิดคำอวยพรปีใหม่นะ\nพร้อมไหม?";
+const WISHES = [
+  { icon: "🌿", title: "สุขภาพ & พลังงาน", text: "ขอให้ร่างกายแข็งแรง นอนหลับสบาย ไม่อ่อนเพลีย และมีแรงลุยทุกวัน" },
+  { icon: "📚", title: "การเรียน / การทำงาน", text: "ขอให้สิ่งที่ตั้งใจทำราบรื่น เจอคนดี ๆ และไม่กดดันตัวเองจนเกินไป" },
+  { icon: "🍰", title: "ความสุขเล็ก ๆ", text: "ขอให้เจอของอร่อยที่ถูกใจ เพลงที่ใช่ และวันหยุดที่ได้พักจริง ๆ" },
+  { icon: "🫶", title: "สิ่งที่อยากทำด้วยกัน", text: "ปีนี้มาเก็บโมเมนต์ดี ๆ ด้วยกันอีกเยอะ ๆ นะ ไม่ว่าจะเรื่องใหญ่หรือเรื่องเล็ก" }
+];
+const LETTER_TO = "ถึงคนสำคัญของเค้า";
+const LETTER_BODY = "ขอบคุณสำหรับทุกความเข้าใจ ทุกความอดทน และทุกช่วงเวลาที่ทำให้ปีที่ผ่านมาไม่เหงาเลยนะ บางวันอาจมีงอแง มีเหนื่อย หรือมีวันที่คุยกันน้อยลงบ้าง แต่พอหันกลับมาก็ยังดีใจเสมอที่เป็นเธอ ปีใหม่นี้เค้าไม่ได้ขออะไรมาก แค่อยากเห็นเธอยิ้มได้บ่อย ๆ ในวันที่ดีก็ร่วมฉลองด้วยกัน ในวันที่หนักก็ขอให้ยังมีเค้าอยู่ตรงนี้เสมอ";
+const LETTER_SIGN = "รักนะ 💗";
+const HEART_MILESTONES = { 48: "หัวใจเริ่มล้นจอแล้ว 🥰", 96: "ยังส่งอีก! ใจฟูมาก 💞", 160: "รับไปเต็ม ๆ เลย รักนะ 💖" };
+
+/* ===================================================================== */
+const $ = id => document.getElementById(id);
+const app = $("app");
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+function restartAnim(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function relPos(cx, cy){ const r = app.getBoundingClientRect(); return { x: cx - r.left, y: cy - r.top }; }
+function toast(msg){ const t = $("toast"); t.textContent = msg; restartAnim(t, "show"); }
+
+/* พิมพ์ทีละตัว (รองรับสระ/วรรณยุกต์ไทย) */
+function segs(s){
+  if (window.Intl && Intl.Segmenter) return Array.from(new Intl.Segmenter("th", { granularity: "grapheme" }).segment(s), x => x.segment);
+  return Array.from(s);
+}
+function typeText(el, str, speed, done){
+  const p = segs(str); let i = 0, fin = false;
+  el.textContent = ""; el.classList.add("typing");
+  const finish = () => { if (fin) return; fin = true; clearInterval(id); el.textContent = str; el.classList.remove("typing"); done && done(); };
+  const id = setInterval(() => { if (i >= p.length) return finish(); el.textContent += p[i++]; }, speed);
+  return { skip: finish };
+}
+
+/* 🎵 เพลงกล่องดนตรี Auld Lang Syne (สร้างเสียงด้วยโค้ด) */
+let actx = null, master = null, soundOn = false, musicTimer = null;
+const BEAT = 0.5;
+const MELODY = [["G4",1],["C5",1.5],["C5",.5],["C5",1],["E5",1],["D5",1.5],["C5",.5],["D5",1],["E5",1],["C5",1.5],["C5",.5],["E5",1],["G5",1],["A5",3],["A5",1],["G5",1.5],["E5",.5],["E5",1],["C5",1],["D5",1.5],["C5",.5],["D5",1],["E5",1],["C5",1.5],["A4",.5],["A4",1],["G4",1],["C5",3],["R",2]];
+function noteFreq(n){
+  const m = n.match(/^([A-G])(#?)(\d)$/), N = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 };
+  return 440 * Math.pow(2, (12 * (+m[3] + 1) + N[m[1]] + (m[2] ? 1 : 0) - 69) / 12);
+}
+function pluck(f, t, vol, dest){
+  const o = actx.createOscillator(), o2 = actx.createOscillator(), g = actx.createGain(), g2 = actx.createGain();
+  o.type = "sine"; o2.type = "triangle"; o.frequency.value = f; o2.frequency.value = f * 2; g2.gain.value = .22;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dest);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + 1.6);
+  o.start(t); o2.start(t); o.stop(t + 1.7); o2.stop(t + 1.7);
+}
+function loopMelody(){
+  if (!soundOn) return;
+  let t = actx.currentTime + .08;
+  for (const [n, b] of MELODY){ if (n !== "R") pluck(noteFreq(n), t, .22, master); t += b * BEAT; }
+  musicTimer = setTimeout(loopMelody, Math.max(200, (t - actx.currentTime) * 1000 - 80));
+}
+function startMusic(){
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  if (!actx) actx = new AC();
+  if (actx.state === "suspended") actx.resume();
+  master = actx.createGain(); master.gain.value = .5; master.connect(actx.destination);
+  soundOn = true; loopMelody(); updateMusicBtn();
+}
+function stopMusic(){
+  soundOn = false; clearTimeout(musicTimer);
+  if (master){ const m = master; m.gain.setTargetAtTime(0, actx.currentTime, .05); setTimeout(() => m.disconnect(), 400); }
+  updateMusicBtn();
+}
+function updateMusicBtn(){ const b = $("btnMusic"); b.textContent = soundOn ? "🔊" : "🔇"; b.classList.toggle("playing", soundOn); }
+function sfx(notes, gap = .09, vol = .16){
+  if (!soundOn || !actx) return;
+  const t = actx.currentTime; notes.forEach((n, i) => pluck(noteFreq(n), t + i * gap, vol, actx.destination));
+}
+$("btnMusic").addEventListener("click", () => soundOn ? stopMusic() : startMusic());
+
+/* พื้นหลังลอย ๆ + ดาว */
+(function(){
+  const bg = $("bg");
+  for (let i = 0; i < 16; i++){
+    const s = document.createElement("span"); s.className = "drift"; s.textContent = pick(["♡","✦","♡","✧"]);
+    s.style.left = rand(0,100) + "%"; s.style.fontSize = rand(10,24) + "px"; s.style.opacity = rand(.3,.8).toFixed(2);
+    s.style.animationDuration = rand(12,24) + "s"; s.style.animationDelay = -rand(0,24) + "s"; bg.appendChild(s);
+  }
+  for (let i = 0; i < 14; i++){
+    const s = document.createElement("span"); s.className = "tw"; s.textContent = "✦";
+    s.style.left = rand(3,95) + "%"; s.style.top = rand(3,95) + "%"; s.style.fontSize = rand(8,16) + "px";
+    s.style.animationDuration = rand(2,4.5) + "s"; s.style.animationDelay = -rand(0,4) + "s"; bg.appendChild(s);
+  }
+})();
+
+/* 🎆 พลุ + จรวด (Canvas) */
+const cvs = $("fx"), ctx = cvs.getContext("2d");
+let W = 0, H = 0, parts = [], rockets = [], running = false;
+function resize(){
+  const r = app.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cvs.width = W * dpr; cvs.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resize); resize();
+const PALETTES = [["#ff7aa2","#ffc2d4"],["#f5a97a","#ffd6a5"],["#c58bff","#e0b3ff"],["#ff94b4","#f5c27a"],["#7cc4ff","#ffc2d4"]];
+function ensureRun(){ if (!running){ running = true; requestAnimationFrame(tick); } }
+function burst(x, y, n = 44){
+  const pal = pick(PALETTES);
+  for (let i = 0; i < n; i++){
+    const a = Math.PI * 2 * i / n + rand(-.1,.1), s = rand(1.2,3.8);
+    parts.push({ x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s, life: 1, decay: rand(.01,.02), c: pick(pal), r: rand(1.4,3) });
+  }
+  ensureRun();
+}
+function launch(x, ty){ rockets.push({ x, y: H + 10, ty, vy: -Math.max(5, (H + 10 - ty) / 42) }); ensureRun(); }
+function tick(){
+  ctx.clearRect(0, 0, W, H);
+  for (const r of rockets){
+    r.y += r.vy;
+    parts.push({ x: r.x + rand(-1,1), y: r.y, vx: rand(-.3,.3), vy: rand(0,.6), life: .7, decay: .05, c: "#ffc79a", r: 1.4 });
+    ctx.fillStyle = "#f5a97a"; ctx.beginPath(); ctx.arc(r.x, r.y, 2.6, 0, Math.PI * 2); ctx.fill();
+    if (r.y <= r.ty){ r.dead = true; burst(r.x, r.y, Math.round(rand(40,60))); }
+  }
+  rockets = rockets.filter(r => !r.dead);
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts){
+    p.vx *= .985; p.vy = p.vy * .985 + .035; p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+    ctx.globalAlpha = Math.max(p.life, 0) * (Math.random() > .08 ? 1 : .4);
+    ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  if (parts.length || rockets.length) requestAnimationFrame(tick);
+  else { running = false; ctx.clearRect(0, 0, W, H); }
+}
+function celebrate(n = 6){ for (let i = 0; i < n; i++) setTimeout(() => launch(rand(W*.15, W*.85), rand(H*.1, H*.4)), i * 300); }
+
+/* ประกาย / ฝนอีโมจิ */
+function sparkle(x, y){
+  for (let i = 0; i < 7; i++){
+    const s = document.createElement("span"); s.className = "spark"; s.textContent = pick(["♡","✦","✧","💗"]);
+    s.style.left = x + "px"; s.style.top = y + "px"; s.style.fontSize = rand(10,18) + "px";
+    const a = rand(0, Math.PI * 2), d = rand(25, 60);
+    s.style.setProperty("--dx", Math.cos(a)*d + "px"); s.style.setProperty("--dy", Math.sin(a)*d + "px");
+    $("hearts").appendChild(s); s.addEventListener("animationend", () => s.remove());
+  }
+}
+function rain(chars, n){
+  for (let i = 0; i < n; i++) setTimeout(() => {
+    const s = document.createElement("span"); s.className = "fall"; s.textContent = pick(chars);
+    s.style.left = rand(0,92) + "%"; s.style.fontSize = rand(18,34) + "px";
+    s.style.setProperty("--rot", rand(-90,90) + "deg"); s.style.animationDuration = rand(2.4,4.2) + "s";
+    $("hearts").appendChild(s); s.addEventListener("animationend", () => s.remove());
+  }, i * 90);
+}
+
+/* แตะที่ว่าง: หน้าอวยพร = จุดพลุ / หน้าอื่น = ประกาย */
+app.addEventListener("click", e => {
+  if (e.target.closest("button, .flip, .paper, #angryFace, .countdown")) return;
+  const { x, y } = relPos(e.clientX, e.clientY);
+  if ($("s-wish").classList.contains("active")){ launch(x, y); sfx(["C6","G6"], .12, .1); }
+  else sparkle(x, y);
+});
+
+/* สลับหน้า */
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  $(id).scrollTop = 0;
+  if (id === "s-angry"){ restartAnim($("angryCard"), "shake"); resetAngry(); rain(["💢","😤","💢","😾"], 16); }
+  if (id === "s-pass"){ pin = ""; renderPin(); $("passMsg").textContent = ""; $("passMsg").className = "pass-msg"; $("lock").textContent = "🔒"; }
+  if (id === "s-wish") setTimeout(() => celebrate(6), 300);
+}
+
+/* หน้า 1 */
+let greetTyper = null;
+function typeGreeting(){ if (greetTyper) greetTyper.skip(); greetTyper = typeText($("greet"), GREETING, 45); }
+typeGreeting();
+$("btnStart").addEventListener("click", () => {
+  if (!soundOn) startMusic();
+  if (greetTyper) greetTyper.skip();
+  launch(W / 2, H * .3);
+  qIndex = 0; renderQuiz();
+  setTimeout(() => show("s-quiz"), 650);
+});
+
+/* หน้า 2: Quiz */
+let qIndex = 0, locked = false;
+function renderQuiz(){
+  const item = QUESTIONS[qIndex];
+  $("qNum").textContent = `ข้อ ${qIndex + 1} / ${QUESTIONS.length}`;
+  $("qBar").style.width = (qIndex / QUESTIONS.length * 100) + "%";
+  $("qText").textContent = item.q;
+  const box = $("qOpts"); box.innerHTML = "";
+  item.choices.forEach((c, i) => {
+    const b = document.createElement("button"); b.className = "opt fade-in"; b.style.animationDelay = (i * .08) + "s";
+    const k = document.createElement("span"); k.className = "k"; k.textContent = "ABCDEFG"[i];
+    const t = document.createElement("span"); t.textContent = c;
+    b.append(k, t); b.addEventListener("click", e => choose(i, b, e)); box.appendChild(b);
+  });
+  restartAnim($("qText"), "fade-in");
+  locked = false;
+}
+function choose(i, btn, e){
+  if (locked) return; locked = true;
+  const item = QUESTIONS[qIndex];
+  if (i === item.answer){
+    btn.classList.add("correct");
+    $("qBar").style.width = ((qIndex + 1) / QUESTIONS.length * 100) + "%";
+    const { x, y } = relPos(e.clientX, e.clientY);
+    burst(x, y, 30); sfx(["C6","E6","G6"]); toast(item.praise || "ถูกต้อง! 💗");
+    setTimeout(() => { qIndex++; if (qIndex >= QUESTIONS.length) show("s-pass"); else renderQuiz(); }, 1100);
+  } else {
+    btn.classList.add("wrong"); buzz([80,40,80]); sfx(["E4","C4"], .15, .2);
+    setTimeout(() => show("s-angry"), 600);
+  }
+}
+
+/* หน้า 3: โกรธ (แตะหน้าเพื่อง้อ) */
+const ANGRY_FACES = ["😤💢", "😠", "😣", "🥺", "😳💗"];
+const ANGRY_HINTS = ["งอนอยู่นะ… (แตะหน้าเค้าเพื่อง้อ)", "ยังไม่หายหรอก!", "อื้อ… ง้ออีกนิด", "ก็ได้… เริ่มใจอ่อนละ", "หายโกรธแล้ว ไปตอบใหม่เลย 💗"];
+let angryLevel = 0;
+function resetAngry(){
+  angryLevel = 0; $("angryFace").textContent = ANGRY_FACES[0];
+  $("angryFace").classList.remove("calm"); $("angryHint").textContent = ANGRY_HINTS[0];
+}
+$("angryFace").addEventListener("click", e => {
+  if (angryLevel >= ANGRY_FACES.length - 1) return;
+  angryLevel++;
+  $("angryFace").textContent = ANGRY_FACES[angryLevel];
+  $("angryHint").textContent = ANGRY_HINTS[angryLevel];
+  const { x, y } = relPos(e.clientX, e.clientY); sparkle(x, y); buzz(25);
+  sfx([["E5"],["G5"],["C6"],["E6","G6","C7"]][angryLevel - 1] || ["C6"]);
+  if (angryLevel === ANGRY_FACES.length - 1){ $("angryFace").classList.add("calm"); burst(x, y, 30); }
+});
+$("btnRetry").addEventListener("click", e => {
+  const b = e.currentTarget; b.classList.remove("wiggle"); restartAnim(b, "shake"); buzz(60);
+  setTimeout(() => { b.classList.remove("shake"); b.classList.add("wiggle"); renderQuiz(); show("s-quiz"); }, 450);
+});
+
+/* หน้า 4: รหัสผ่าน */
+let pin = "", unlocking = false;
+function renderPin(){
+  const d = $("pinDots"); d.innerHTML = "";
+  if (!pin){ const h = document.createElement("span"); h.className = "pin-hint"; h.textContent = "แตะตัวเลขเพื่อใส่รหัส"; d.appendChild(h); return; }
+  for (let i = 0; i < pin.length; i++){ const s = document.createElement("span"); s.className = "dot"; s.textContent = "♥"; d.appendChild(s); }
+}
+function pressKey(k){
+  if (unlocking) return;
+  const msg = $("passMsg");
+  if (k === "del") pin = pin.slice(0, -1);
+  else if (k === "ok") return submitPin();
+  else if (pin.length < MAX_PIN){ pin += k; sfx(["E6"], 0, .06); }
+  if (msg.textContent && !msg.classList.contains("ok")) msg.textContent = "";
+  renderPin();
+}
+function submitPin(){
+  const msg = $("passMsg");
+  if (PASSWORDS.includes(pin)){
+    unlocking = true;
+    msg.className = "pass-msg ok"; msg.textContent = "ปลดล็อกแล้ว! 💗";
+    $("lock").textContent = "🔓"; restartAnim($("lock"), "unlock");
+    burst(W / 2, H * .3, 50); sfx(["C6","E6","G6","C7"]);
+    setTimeout(countdownThenWish, 1000);
+  } else {
+    restartAnim($("passCard"), "shake"); buzz([100,50,100]); sfx(["D4","C4"], .12, .2);
+    msg.className = "pass-msg"; msg.textContent = WRONG_PIN_TEXT;
+    pin = ""; renderPin();
+  }
+}
+$("keypad").addEventListener("click", e => { const b = e.target.closest(".key"); if (b) pressKey(b.dataset.k); });
+document.addEventListener("keydown", e => {
+  if (!$("s-pass").classList.contains("active")) return;
+  if (/^[0-9]$/.test(e.key)) pressKey(e.key);
+  else if (e.key === "Backspace") pressKey("del");
+  else if (e.key === "Enter") pressKey("ok");
+});
+renderPin();
+
+/* นับถอยหลัง 3-2-1 */
+function countdownThenWish(){
+  const cd = $("countdown"), num = $("cdNum"), lbl = $("cdLabel"), seq = ["3","2","1"]; let i = 0;
+  lbl.textContent = "นับถอยหลังสู่ปีใหม่"; num.textContent = ""; cd.classList.add("show");
+  const step = () => {
+    if (i < seq.length){
+      num.textContent = seq[i]; num.className = "cd-num"; void num.offsetWidth; num.classList.add("tick");
+      buzz(40); sfx(["G5"], 0, .2); i++; setTimeout(step, 900);
+    } else {
+      num.textContent = "2027"; num.className = "cd-num"; void num.offsetWidth; num.classList.add("final");
+      lbl.textContent = "HAPPY NEW YEAR 🎆";
+      celebrate(10); sfx(["C6","E6","G6","C7"], .1, .2); buzz([60,40,60,40,120]);
+      setTimeout(() => { show("s-wish"); cd.classList.remove("show"); unlocking = false; }, 2000);
+    }
+  };
+  setTimeout(step, 300);
+}
+
+/* หน้า 5: การ์ดพลิก */
+(function(){
+  const grid = $("wishGrid");
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  WISHES.forEach(w => {
+    const flip = el("div", "flip"), inner = el("div", "flip-inner"), front = el("div", "face front"), back = el("div", "face back");
+    const fT = el("div"); fT.append(el("h3", "", w.title), el("small", "", "แตะเพื่อเปิดคำอวยพร ✨"));
+    front.append(el("div", "wi", w.icon), fT, el("span", "tap-ico", "👆"));
+    const bT = el("div"); bT.append(el("h3", "", w.title), el("p", "", w.text));
+    back.append(el("div", "wi", w.icon), bT);
+    inner.append(front, back); flip.appendChild(inner); grid.appendChild(flip);
+  });
+})();
+let allFlippedShown = false;
+$("wishGrid").addEventListener("click", e => {
+  const f = e.target.closest(".flip"); if (!f) return;
+  const { x, y } = relPos(e.clientX, e.clientY);
+  if (!f.classList.contains("flipped")){
+    f.classList.add("flipped"); sparkle(x, y); sfx(["E6","A6"]); buzz(20);
+    if (document.querySelectorAll(".flip.flipped").length === WISHES.length && !allFlippedShown){
+      allFlippedShown = true; setTimeout(() => { toast("เปิดครบทุกใบแล้ว 💗"); celebrate(3); }, 600);
+    }
+  } else f.classList.remove("flipped");
+});
+
+/* หน้า 5: จดหมาย */
+$("letterTo").textContent = LETTER_TO;
+$("letterSign").textContent = LETTER_SIGN;
+let letterTyper = null;
+$("btnLetter").addEventListener("click", () => {
+  const letter = $("letter"), open = !letter.classList.contains("open");
+  $("envelope").classList.toggle("open", open);
+  $("btnLetter").textContent = open ? "ปิดซองจดหมาย 💌" : "เปิดซองจดหมายลับ 💌";
+  if (open){
+    sfx(["G5","C6","E6"]);
+    setTimeout(() => {
+      letter.classList.add("open");
+      if (!letterTyper){
+        $("skipHint").style.display = "";
+        letterTyper = typeText($("letterBody"), LETTER_BODY, 38, () => {
+          $("letterSign").classList.add("show"); $("skipHint").style.display = "none";
+          const r = $("letterSign").getBoundingClientRect(), p = relPos(r.left + r.width / 2, r.top); sparkle(p.x, p.y);
+        });
+      }
+      setTimeout(() => letter.scrollIntoView({ behavior: "smooth", block: "nearest" }), 400);
+    }, 500);
+  } else {
+    letter.classList.remove("open");
+    if (letterTyper) letterTyper.skip();
+  }
+});
+$("paper").addEventListener("click", () => { if (letterTyper) letterTyper.skip(); });
+
+/* หน้า 5: ส่งหัวใจ */
+let heartsSent = 0; const milestonesHit = new Set();
+const HEART_EMOJI = ["💗","💖","💕","💞","❤️","💓"];
+function spawnHeart(x, y){
+  const h = document.createElement("span"); h.className = "fly-heart"; h.textContent = pick(HEART_EMOJI);
+  h.style.left = x + "px"; h.style.top = y + "px"; h.style.fontSize = rand(18,40) + "px";
+  h.style.setProperty("--dx", rand(-110,110) + "px"); h.style.setProperty("--rot", rand(-40,40) + "deg");
+  h.style.setProperty("--rise", (y + 80) + "px"); h.style.animationDuration = rand(2.2,3.8) + "s";
+  $("hearts").appendChild(h); h.addEventListener("animationend", () => h.remove());
+}
+$("btnHeart").addEventListener("click", e => {
+  const btn = e.currentTarget; restartAnim(btn, "pop"); buzz(30); sfx(["C6","E6"], .07, .12);
+  const ar = app.getBoundingClientRect(), br = btn.getBoundingClientRect();
+  const x = br.left - ar.left + br.width / 2, y = br.top - ar.top;
+  for (let i = 0; i < 16; i++) setTimeout(() => spawnHeart(x + rand(-30,30), y), i * 70);
+  heartsSent += 16;
+  $("heartCount").textContent = `ส่งหัวใจไปแล้ว ${heartsSent} ดวง 💗`;
+  for (const [n, msg] of Object.entries(HEART_MILESTONES)){
+    if (heartsSent >= +n && !milestonesHit.has(n)){
+      milestonesHit.add(n); toast(msg); rain(HEART_EMOJI, 30); celebrate(3); sfx(["C6","E6","G6","C7"]);
+    }
+  }
+});
+
+/* ดูอีกครั้งตั้งแต่ต้น */
+$("btnReplay").addEventListener("click", () => {
+  document.querySelectorAll(".flip").forEach(f => f.classList.remove("flipped"));
+  allFlippedShown = false;
+  if (letterTyper) letterTyper.skip();
+  letterTyper = null;
+  $("letter").classList.remove("open"); $("envelope").classList.remove("open");
+  $("btnLetter").textContent = "เปิดซองจดหมายลับ 💌";
+  $("letterBody").textContent = ""; $("letterSign").classList.remove("show");
+  heartsSent = 0; milestonesHit.clear(); $("heartCount").textContent = "";
+  qIndex = 0; show("s-welcome"); typeGreeting();
+});
+</script>
+</body>
+</html>
